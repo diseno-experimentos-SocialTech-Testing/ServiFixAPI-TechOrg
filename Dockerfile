@@ -8,7 +8,7 @@ LABEL maintainer="Luis T"
 WORKDIR /app
 
 # Copia tu .jar al contenedor
-COPY target/*.jar app.jar
+COPY target/restapi-0.0.1-SNAPSHOT.jar app.jar
 
 # Expón el puerto en el que tu app escucha
 EXPOSE 8082
