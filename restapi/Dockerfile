@@ -1,4 +1,17 @@
-FROM ubuntu:latest
-LABEL authors="Luis T"
+# Usa una imagen base con Java
+FROM openjdk:17-jdk-alpine
 
-ENTRYPOINT ["top", "-b"]
+# Autor (opcional)
+LABEL maintainer="Luis T"
+
+# Crea un directorio de trabajo dentro del contenedor
+WORKDIR /app
+
+# Copia tu .jar al contenedor
+COPY target/*.jar app.jar
+
+# Expón el puerto en el que tu app escucha
+EXPOSE 8082
+
+# Comando para ejecutar la app
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
