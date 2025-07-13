@@ -1,12 +1,5 @@
-# Usa una imagen base con Java 21
-FROM eclipse-temurin:21-jdk-alpine
-
-LABEL maintainer="Luis T"
-
-WORKDIR /app
-
-COPY target/restapi-0.0.1-SNAPSHOT.jar app.jar
-
-EXPOSE 8082
-
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+FROM openjdk:21-jdk-slim
+ARG JAR_FILE=target/restapi-0.0.1.jar
+COPY ${JAR_FILE} app_restapi.jar
+EXPOSE 8081
+ENTRYPOINT ["java", "-jar", "/app_restapi.jar"]
